@@ -3,7 +3,7 @@ const jwt = require("jsonwebtoken");
 function authMiddleware(req, res, next) {
     const token = req.headers.token; // jwt
 
-    const decoded = jwt.verify(token, "attlasiationsupersecret123123password");
+    const decoded = jwt.verify(token, "secret123123");
     const userId = decoded.userId;
     if (userId) {
         req.userId = userId;
@@ -13,6 +13,7 @@ function authMiddleware(req, res, next) {
             message: "Token was incorrect"
         })
     }
+    
 }
 
 module.exports = {
