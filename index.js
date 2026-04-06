@@ -220,7 +220,7 @@ app.delete("/members/:organizationId/:memberUsername", authMiddleware, async (re
 
     console.log("before members");
     console.log(organization.members)
-    organization.members = organization.members.filter(x => x.toString() !== memberUser._id.toString());
+    organization.members = organization.members.filter(x => x.toString() !== memberUser._id.toString()); // Race condition is possible here
     console.log("after members");
     console.log(organization.members)
     await organization.save();
