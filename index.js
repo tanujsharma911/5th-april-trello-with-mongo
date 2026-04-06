@@ -2,6 +2,7 @@ const express = require("express");
 const jwt = require("jsonwebtoken");
 const { authMiddleware } = require("./middleware")
 const {userModel, organizationModel} = require("./models");
+const { default: mongoose } = require("mongoose");
 
 let BOARD_ID = 1;
 let ISSUES_ID = 1;
@@ -178,10 +179,21 @@ app.put("/issues", (req, res) => {
 })
 
 //DELETE -- FIND THE GBUG and fix it
-app.delete("/members", authMiddleware, async (req, res) => {
+app.delete("/members/:organizationId/:memberUsername", authMiddleware, async (req, res) => {
     const userId = req.userId;
-    const organizationId = req.body.organizationId;
-    const memberUsername = req.body.memberUsername; // aakash
+    const organizationId = req.params.organizationId;
+    const memberUsername = req.params.memberUsername; // aakash
+
+    if(!organizationId || !memberUsername){
+        return res.status(400).json({
+            message: "parameters are missing"
+        })
+    }
+    if(!mongoose.Types.ObjectId.isValid(organizationId)){
+        return res.status(400).json({
+            message: "Invalid organizationId"
+        })
+    }
 
     // const organization = ORGANIZATIONS.find(org => org.id === organizationId);
     const organization = await organizationModel.findOne({
